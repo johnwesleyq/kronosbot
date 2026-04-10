@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  kronos-trading-bot:
+    build: .
+    container_name: kronos-trading-bot
+    ports:
+      - "5001:5001"
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - AUTO_TRADING_ENABLED=${AUTO_TRADING_ENABLED:-true}
+      - INITIAL_CREDITS=1000000
+    volumes:
+      - ./data:/app/data
